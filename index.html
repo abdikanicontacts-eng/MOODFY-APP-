@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Moodify - Your daily mood and happiness companion">
+  <title>Moodify | Your Happiness Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="brand" data-home>
+      <span>💜</span> Moodify
+    </a>
+    <div class="top-actions">
+      <span id="todayDate" class="today-date"></span>
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="side-label">MENU</div>
+      <button class="nav-btn active" data-page="home">🏠 <span>Home</span></button>
+      <button class="nav-btn" data-page="calendar">📅 <span>Calendar</span></button>
+      <button class="nav-btn" data-page="relax">🧘 <span>Relax</span></button>
+      <button class="nav-btn" data-page="favorites">❤️ <span>Favorites</span></button>
+      <button class="nav-btn" data-page="dashboard">📊 <span>Dashboard</span></button>
+
+      <div class="sidebar-note">
+        <span>💜</span>
+        <p>Your feelings matter. Take care of yourself every day.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- HOME PAGE -->
+      <section class="page active" id="home">
+
+        <div class="welcome">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL WELLNESS SPACE</p>
+            <h1>Hello, Beautiful Soul! ✨</h1>
+            <p>Every feeling is valid. Let's check in with yourself today.</p>
+          </div>
+          <div class="welcome-art">🌸</div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>How are you feeling today?</h2>
+            <p>Choose the mood that describes you best.</p>
+          </div>
+        </div>
+
+        <div class="mood-grid">
+          <button class="mood-card" data-mood="Happy">
+            <span>😊</span><strong>Happy</strong><small>Feeling good</small>
+          </button>
+          <button class="mood-card" data-mood="Sad">
+            <span>😔</span><strong>Sad</strong><small>Feeling low</small>
+          </button>
+          <button class="mood-card" data-mood="Angry">
+            <span>😡</span><strong>Angry</strong><small>Feeling upset</small>
+          </button>
+          <button class="mood-card" data-mood="Tired">
+            <span>😴</span><strong>Tired</strong><small>Need some rest</small>
+          </button>
+          <button class="mood-card" data-mood="Motivated">
+            <span>🔥</span><strong>Motivated</strong><small>Ready to grow</small>
+          </button>
+          <button class="mood-card" data-mood="Loved">
+            <span>🥰</span><strong>Loved</strong><small>Feeling special</small>
+          </button>
+        </div>
+
+        <div class="result-card hidden" id="moodResult">
+          <div class="result-top">
+            <span class="result-emoji" id="resultEmoji">😊</span>
+            <span class="result-tag">YOUR DAILY MESSAGE</span>
+          </div>
+          <h2 id="resultTitle">Your message</h2>
+          <p id="resultMessage"></p>
+          <div class="activity-box">
+            <strong>💡 Try this activity</strong>
+            <p id="resultActivity"></p>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-light" id="newMessageBtn">🔄 New Message</button>
+            <button class="btn btn-outline-light" id="saveFavoriteBtn">❤️ Save Favorite</button>
+          </div>
+        </div>
+
+        <div class="two-columns">
+          <div class="panel quote-panel">
+            <span class="panel-icon">🌟</span>
+            <p class="eyebrow">DAILY INSPIRATION</p>
+            <h3 id="dailyQuote">Believe in yourself. Great things take time.</h3>
+            <button class="btn btn-primary" id="newQuoteBtn">New Quote ↗</button>
+          </div>
+
+          <div class="panel streak-panel">
+            <span class="panel-icon">🏆</span>
+            <p class="eyebrow">YOUR CONSISTENCY</p>
+            <h2><span id="homeStreak">0</span> Days</h2>
+            <p>Current mood tracking streak</p>
+            <button class="text-btn" data-goto="dashboard">View progress →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR PAGE -->
+      <section class="page" id="calendar">
+        <div class="page-heading">
+          <p class="eyebrow">YOUR EMOTIONAL JOURNEY</p>
+          <h1>📅 Mood Calendar</h1>
+          <p>Look back at the feelings you've recorded.</p>
+        </div>
+        <div class="panel">
+          <div class="calendar-header">
+            <button class="icon-btn" id="prevMonth">←</button>
+            <h2 id="calendarMonth"></h2>
+            <button class="icon-btn" id="nextMonth">→</button>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <p class="calendar-hint">Tap a recorded day to see your mood.</p>
+          <div id="calendarDetail" class="calendar-detail">Select a day to see its details.</div>
+        </div>
+        <div class="panel">
+          <h3>Mood Legend</h3>
+          <div class="legend">
+            <span>😊 Happy</span><span>😔 Sad</span>
+            <span>😡 Angry</span><span>😴 Tired</span>
+            <span>🔥 Motivated</span><span>🥰 Loved</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELAX PAGE -->
+      <section class="page" id="relax">
+        <div class="page-heading">
+          <p class="eyebrow">TAKE A MOMENT FOR YOURSELF</p>
+          <h1>🧘 Relaxation Space</h1>
+          <p>Slow down, breathe and give yourself a little peace.</p>
+        </div>
+        <div class="panel breathing-panel">
+          <h2>Breathing Exercise</h2>
+          <p>Follow the circle and breathe at a comfortable pace.</p>
+          <div class="breath-circle" id="breathCircle">
+            <div class="breath-inner">
+              <span id="breathInstruction">Ready?</span>
+              <strong id="breathCounter">4</strong>
+            </div>
+          </div>
+          <p id="breathStatus">Take a comfortable position.</p>
+          <button class="btn btn-primary" id="breathBtn">▶ Start Breathing</button>
+          <p class="small-note">A gentle 4-second breathing guide. Stop whenever you need to.</p>
+        </div>
+        <div class="panel">
+          <h3>🌿 Small ways to relax</h3>
+          <ul class="tips-list">
+            <li>Drink a glass of water.</li>
+            <li>Take a short walk outside.</li>
+            <li>Listen to peaceful music.</li>
+            <li>Take a break from your screen.</li>
+            <li>Talk to someone you trust.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- FAVORITES PAGE -->
+      <section class="page" id="favorites">
+        <div class="page-heading">
+          <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+          <h1>❤️ Favorite Messages</h1>
+          <p>Keep the words that make you feel good.</p>
+        </div>
+        <div class="panel">
+          <div class="section-heading">
+            <h2>Saved Messages</h2>
+            <button class="btn btn-danger" id="clearFavoritesBtn">Clear All</button>
+          </div>
+          <div id="favoritesList" class="list-container"></div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page" id="dashboard">
+        <div class="page-heading">
+          <p class="eyebrow">YOUR PERSONAL REPORT</p>
+          <h1>📊 Your Dashboard</h1>
+          <p>See how consistently you've been checking in.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span>📝</span><p>Total Check-ins</p><h2 id="totalCheckins">0</h2></div>
+          <div class="stat-card"><span>🔥</span><p>Current Streak</p><h2 id="currentStreak">0</h2></div>
+          <div class="stat-card"><span>❤️</span><p>Favorites</p><h2 id="totalFavorites">0</h2></div>
+          <div class="stat-card"><span>⭐</span><p>Most Selected</p><h2 id="topMood">—</h2></div>
+        </div>
+
+        <div class="panel">
+          <h3>My Mood Statistics</h3>
+          <div id="moodStats" class="stats-bars"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-heading">
+            <h3>Recent Check-ins</h3>
+            <button class="btn btn-danger" id="clearHistoryBtn">Clear History</button>
+          </div>
+          <div id="historyList" class="list-container"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
